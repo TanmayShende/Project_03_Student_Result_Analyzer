@@ -129,40 +129,54 @@ def grade_student():
 
 def main():
 
-    print("\nSTUDENT RESULT ANALYZER")
+    while True:
 
-    print("1 - Add Student")
-    print("2 - View Students")
-    print("3 - Result Summary")
-    print("4 - Search Student")
-    print("5 - Delete Student")
-    print("6 - Grade Report")
+        print("\nSTUDENT RESULT ANALYZER")
 
-    choice = input("\nEnter choice: ")
+        print("1 - Add Student")
+        print("2 - View Students")
+        print("3 - Result Summary")
+        print("4 - Search Student")
+        print("5 - Delete Student")
+        print("6 - Grade Report")
+        print("7 - Exit")
 
-    if choice == "1":
+        choice = input("\nEnter choice: ")
 
-        add_student()
 
-    elif choice == "2":
+        if choice == "1":
 
-        view_students()
+            add_student()
 
-    elif choice == "3":
+        elif choice == "2":
 
-        result_summary()
+            view_students()
 
-    elif choice == "4":
+        elif choice == "3":
 
-        search_student()
+            result_summary()
 
-    elif choice == "5":
+        elif choice == "4":
 
-        delete_student()
+            search_student()
 
-    elif choice == "6":
+        elif choice == "5":
 
-        grade_student()
+            delete_student()
+
+        elif choice == "6":
+
+            grade_student()
+
+        elif choice == "7":
+
+            print("\nGoodbye")
+
+            break
+
+        else:
+
+            print("\nInvalid choice")
 
 def delete_student():
 
