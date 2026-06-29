@@ -50,11 +50,44 @@ def add_student():
 
     print("\nStudent added")
 
+def view_students():
+
+    print("\nALL STUDENTS\n")
+
+    cursor.execute(
+        """
+        SELECT * FROM students
+        """
+    )
+
+    rows = cursor.fetchall()
+
+    print("ID | Name | Math | Science | English")
+
+    for row in rows:
+
+        print(
+            f"{row[0]} | {row[1]} | {row[2]} | {row[3]} | {row[4]}"
+        )
 
 def main():
-    cursor.execute("SELECT * FROM students")
 
-    print(cursor.fetchall())
+    print("\nSTUDENT RESULT ANALYZER")
+
+    print("1 - Add Student")
+    print("2 - View Students")
+
+
+    choice = input("\nEnter choice: ")
+
+
+    if choice == "1":
+
+        add_student()
+
+    elif choice == "2":
+
+        view_students()
 
 
 main()
