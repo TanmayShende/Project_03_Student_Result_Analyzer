@@ -148,6 +148,54 @@ def grade_student():
             f"{row[0]} → {percentage:.2f}% → Grade {grade}"
         )
 
+def topper_report():
+
+    print("\nTOPPER REPORT\n")
+
+    cursor.execute(
+        """
+        SELECT name, math, science, english
+        FROM students
+        """
+    )
+
+    rows = cursor.fetchall()
+
+
+    if not rows:
+
+        print("No students found")
+
+        return
+
+
+    best_name = ""
+
+    best_percentage = 0
+
+
+    for row in rows:
+
+        percentage = (
+            row[1] + row[2] + row[3]
+        ) / 3
+
+
+        if percentage > best_percentage:
+
+            best_percentage = percentage
+
+            best_name = row[0]
+
+
+    print(
+        f"Topper: {best_name}"
+    )
+
+    print(
+        f"Percentage: {best_percentage:.2f}%"
+    )
+
 def main():
 
     while True:
@@ -160,7 +208,8 @@ def main():
         print("4 - Search Student")
         print("5 - Delete Student")
         print("6 - Grade Report")
-        print("7 - Exit")
+        print("7 - Topper Report")
+        print("8 - Exit")
 
         choice = input("\nEnter choice: ")
 
@@ -190,6 +239,10 @@ def main():
             grade_student()
 
         elif choice == "7":
+
+            topper_report()
+
+        elif choice == "8":
 
             print("\nGoodbye")
 
