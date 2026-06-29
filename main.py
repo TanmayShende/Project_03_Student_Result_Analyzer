@@ -94,6 +94,38 @@ def result_summary():
             f"{row[0]} → {percentage:.2f}%"
         )
 
+def grade_student():
+
+    print("\nGRADE REPORT\n")
+
+    cursor.execute("""
+    SELECT name, math, science, english
+    FROM students
+    """)
+
+    rows = cursor.fetchall()
+
+    for row in rows:
+
+        total = row[1] + row[2] + row[3]
+
+        percentage = total / 3
+
+        if percentage >= 90:
+            grade = "A"
+
+        elif percentage >= 75:
+            grade = "B"
+
+        elif percentage >= 60:
+            grade = "C"
+
+        else:
+            grade = "D"
+
+        print(
+            f"{row[0]} → {percentage:.2f}% → Grade {grade}"
+        )
 
 def main():
 
@@ -104,6 +136,7 @@ def main():
     print("3 - Result Summary")
     print("4 - Search Student")
     print("5 - Delete Student")
+    print("6 - Grade Report")
 
     choice = input("\nEnter choice: ")
 
@@ -126,6 +159,10 @@ def main():
     elif choice == "5":
 
         delete_student()
+
+    elif choice == "6":
+
+        grade_student()
 
 def delete_student():
 
