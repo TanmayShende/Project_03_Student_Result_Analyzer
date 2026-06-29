@@ -29,11 +29,32 @@ def add_student():
 
     name = input("\nEnter name: ")
 
-    math = int(input("Enter Math marks: "))
 
-    science = int(input("Enter Science marks: "))
+    while True:
 
-    english = int(input("Enter English marks: "))
+        try:
+
+            math = int(input("Enter Math marks: "))
+            science = int(input("Enter Science marks: "))
+            english = int(input("Enter English marks: "))
+
+            if (
+                0 <= math <= 100
+                and
+                0 <= science <= 100
+                and
+                0 <= english <= 100
+            ):
+
+                break
+
+            else:
+
+                print("\nMarks must be between 0–100")
+
+        except:
+
+            print("\nEnter numbers only")
 
 
     cursor.execute(
