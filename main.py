@@ -103,6 +103,8 @@ def main():
     print("2 - View Students")
     print("3 - Result Summary")
     print("4 - Search Student")
+    print("5 - Delete Student")
+
     choice = input("\nEnter choice: ")
 
     if choice == "1":
@@ -120,7 +122,33 @@ def main():
     elif choice == "4":
 
         search_student()
-        
+
+    elif choice == "5":
+
+        delete_student()
+
+def delete_student():
+
+    name = input("\nEnter student name: ")
+
+    cursor.execute(
+        """
+        DELETE FROM students
+        WHERE lower(name)=lower(?)
+        """,
+        (name,)
+    )
+
+    connection.commit()
+
+    if cursor.rowcount:
+
+        print("\nStudent deleted")
+
+    else:
+
+        print("\nStudent not found")
+
 def search_student():
 
     name = input("\nEnter student name: ")
