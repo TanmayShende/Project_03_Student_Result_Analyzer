@@ -104,6 +104,11 @@ def result_summary():
 
     rows = cursor.fetchall()
 
+    if not rows:
+
+        print("\nNo students found")
+
+        return
 
     for row in rows:
 
@@ -126,6 +131,14 @@ def grade_student():
 
     rows = cursor.fetchall()
 
+
+    if not rows:
+
+        print("\nNo students found")
+
+        return
+
+
     for row in rows:
 
         total = row[1] + row[2] + row[3]
@@ -133,15 +146,19 @@ def grade_student():
         percentage = total / 3
 
         if percentage >= 90:
+
             grade = "A"
 
         elif percentage >= 75:
+
             grade = "B"
 
         elif percentage >= 60:
+
             grade = "C"
 
         else:
+
             grade = "D"
 
         print(
