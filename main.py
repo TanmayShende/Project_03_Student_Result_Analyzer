@@ -22,15 +22,39 @@ english INTEGER
 )
 """)
 
-
 connection.commit()
 
 
+def add_student():
+
+    name = input("\nEnter name: ")
+
+    math = int(input("Enter Math marks: "))
+
+    science = int(input("Enter Science marks: "))
+
+    english = int(input("Enter English marks: "))
+
+
+    cursor.execute(
+        """
+        INSERT INTO students
+        (name, math, science, english)
+
+        VALUES (?, ?, ?, ?)
+        """,
+        (name, math, science, english)
+    )
+
+    connection.commit()
+
+    print("\nStudent added")
+
+
 def main():
+    cursor.execute("SELECT * FROM students")
 
-    print("\nSTUDENT RESULT ANALYZER")
-
-    print("Database Ready")
+    print(cursor.fetchall())
 
 
 main()
