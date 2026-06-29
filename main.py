@@ -70,16 +70,40 @@ def view_students():
             f"{row[0]} | {row[1]} | {row[2]} | {row[3]} | {row[4]}"
         )
 
+def result_summary():
+
+    print("\nRESULT SUMMARY\n")
+
+    cursor.execute(
+        """
+        SELECT name, math, science, english
+        FROM students
+        """
+    )
+
+    rows = cursor.fetchall()
+
+
+    for row in rows:
+
+        total = row[1] + row[2] + row[3]
+
+        percentage = total / 3
+
+        print(
+            f"{row[0]} → {percentage:.2f}%"
+        )
+
+
 def main():
 
     print("\nSTUDENT RESULT ANALYZER")
 
     print("1 - Add Student")
     print("2 - View Students")
-
+    print("3 - Result Summary")
 
     choice = input("\nEnter choice: ")
-
 
     if choice == "1":
 
@@ -89,6 +113,9 @@ def main():
 
         view_students()
 
+    elif choice == "3":
+
+        result_summary()
 
 main()
 
